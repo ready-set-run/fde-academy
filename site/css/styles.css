@@ -267,6 +267,19 @@ pre.out {
 .scenario { display: grid; gap: 10px; }
 .scorechip { font-family: var(--mono); font-size: 12px; }
 
+.script {
+  border-left: 3px solid var(--accent);
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: var(--bg);
+  white-space: pre-wrap;
+  border-radius: 0 12px 12px 0;
+}
+.must {
+  background: var(--info-bg);
+  border-left: 3px solid var(--accent);
+}
+.drill textarea { min-height: 140px; }
 .glossary-list dt { font-weight: 750; margin-top: 14px; }
 .glossary-list dd { margin: 4px 0 0; color: var(--muted); }
 .check { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }

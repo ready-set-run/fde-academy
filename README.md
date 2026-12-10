@@ -44,7 +44,9 @@ Theme follows the operating system until you toggle it. Quiz scores, lab flags, 
 
 Each module has a plain-language explainer, a mechanism section with an SVG diagram, a step-by-step, customer-site pitfalls, what a senior FDE would do, and a quiz with immediate feedback. A video slot at the top reads [`site/data/videos.json`](site/data/videos.json). Put a YouTube, Vimeo, or direct media URL on the module id and it embeds. Other URLs are shown as links. Empty strings leave the placeholder.
 
-Also on the site: the [customer engagement simulator](https://ready-set-run.github.io/fde-academy/#/simulator) (discovery, scoping, a demo going wrong, security review, executive readout), the [30/60/90 plan](https://ready-set-run.github.io/fde-academy/#/roadmap), the [cheat sheet](https://ready-set-run.github.io/fde-academy/#/cheatsheet), and the [glossary](https://ready-set-run.github.io/fde-academy/#/glossary).
+Also on the site: the [customer engagement simulator](https://ready-set-run.github.io/fde-academy/#/simulator) (discovery, scoping, a demo going wrong, security review, executive readout), three [case studies](https://ready-set-run.github.io/fde-academy/#/cases) (attestation, controlled-document RAG, a legacy ERP behind a gateway), [communication drills](https://ready-set-run.github.io/fde-academy/#/comms) (must-ask discovery questions, scope pushback, limits, demo recovery, a five-minute readout, ten role-plays, and a rubric), the [30/60/90 plan](https://ready-set-run.github.io/fde-academy/#/roadmap), the [cheat sheet](https://ready-set-run.github.io/fde-academy/#/cheatsheet), and the [glossary](https://ready-set-run.github.io/fde-academy/#/glossary).
+
+The cases are fictional. Example thresholds are labeled as targets to negotiate. Authorization and regulatory statements say to verify current status. The communication drills keep your written answers in this browser and reveal a model answer only after you write one.
 
 ## Browser labs
 

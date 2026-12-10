@@ -1,7 +1,7 @@
 const KEY = "fde-academy-v1";
 
 function empty() {
-  return { quizzes: {}, labs: {}, sims: {}, read: {}, checks: {} };
+  return { quizzes: {}, labs: {}, sims: {}, read: {}, checks: {}, drills: {} };
 }
 
 export function loadProgress() {
@@ -54,6 +54,13 @@ export function recordSim(state, id, score, max) {
 
 export function toggleCheck(state, id, on) {
   state.checks[id] = on;
+  saveProgress(state);
+}
+
+export function saveDrill(state, id, text, revealed) {
+  state.drills = state.drills || {};
+  const prev = state.drills[id] || {};
+  state.drills[id] = { text, revealed: Boolean(revealed || prev.revealed) };
   saveProgress(state);
 }
 

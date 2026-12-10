@@ -205,6 +205,53 @@ export const diagrams = {
      ${down(180, 260, "a-streaming-voice-turn")}
      ${box(24, 286, 312, 64, "Streaming speech", "Speak the first sentence early")}`
   ),
+  "case-attest": () => frame(
+    "Attestation architecture",
+    "The front door orchestrates. The owner decides. The gateway is the only door to Graph, Entra, the GRC platform, and the evidence store. The model never attests.",
+    640,
+    `${box(24, 12, 312, 64, "Site owner", "Teams, email, or a web form")}
+     ${down(180, 80, "attestation-architecture")}
+     ${box(24, 106, 312, 64, "Front door", "Experience and campaign state only")}
+     ${down(180, 174, "attestation-architecture")}
+     ${box(24, 200, 312, 70, "Orchestrator and model", "Summarize, draft, classify. No decision.")}
+     ${down(180, 274, "attestation-architecture")}
+     ${box(24, 300, 312, 70, "MCP gateway", "Authz, audit, rate limits, typed tools")}
+     ${down(180, 374, "attestation-architecture")}
+     ${box(24, 400, 312, 78, "Systems of record", "Graph, Entra, GRC, write-once evidence")}
+     ${box(24, 500, 312, 70, "Audit log", "Caller, hashes, owner confirmation")}`
+  ),
+  "case-rag": () => frame(
+    "Controlled-document RAG",
+    "Documents stay in their repositories. Ingestion copies only labeled chunks into an index. Retrieval filters by the caller's rights before ranking. The model never sees a chunk the caller cannot open.",
+    620,
+    `${box(24, 12, 312, 60, "Engineer", "Identity and attributes from Entra")}
+     ${down(180, 76, "controlled-document-rag")}
+     ${box(24, 102, 312, 64, "Front door and orchestrator", "Classify, retrieve, cite, check")}
+     ${down(180, 170, "controlled-document-rag")}
+     ${box(24, 196, 312, 70, "Policy service", "Allow or deny from identity, not the prompt")}
+     ${down(180, 270, "controlled-document-rag")}
+     ${box(24, 296, 312, 70, "Retrieval and index", "Filter inside the query, then rank")}
+     ${down(180, 370, "controlled-document-rag")}
+     ${box(24, 396, 312, 70, "Output guard", "Citations, highest marking, no extras")}
+     ${box(24, 490, 312, 70, "Ingestion", "Quarantine unmarked documents")}`
+  ),
+  "case-legacy": () => frame(
+    "Legacy systems through a gateway",
+    "The analyst approves. Read tools hit a replica or a supported service. Write tools create proposals. A deterministic commit service is the only thing that touches the ERP, and only after approval.",
+    640,
+    `${box(24, 12, 312, 60, "Order desk analyst", "Signs in as themselves")}
+     ${down(180, 76, "legacy-systems-through-a-gateway")}
+     ${box(24, 102, 312, 64, "Front door and agent", "Gather, diagnose, propose")}
+     ${down(180, 170, "legacy-systems-through-a-gateway")}
+     ${box(24, 196, 312, 70, "MCP gateway", "Authz, quotas, audit, idempotency")}
+     ${down(180, 270, "legacy-systems-through-a-gateway")}
+     ${box(24, 296, 150, 78, "Read tools", "Order, stock, tickets")}
+     ${box(186, 296, 150, 78, "Write tools", "Propose only")}
+     ${down(260, 378, "legacy-systems-through-a-gateway")}
+     ${box(24, 404, 312, 70, "Human approval", "Shown diff, named approver")}
+     ${down(180, 478, "legacy-systems-through-a-gateway")}
+     ${box(24, 504, 312, 70, "Commit service", "Queue into the ERP. No model.")}`
+  ),
   ninety: () => frame(
     "Ninety days",
     "Foundations, one real use case, then a readout with a baseline and a handoff. The artifact is a story you personally shipped.",

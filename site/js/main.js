@@ -4,6 +4,8 @@ import { labMeta, mountLab } from "./labs.js";
 import { renderSimulator } from "./simulator.js";
 import { renderGlossary } from "./glossary.js";
 import { renderRoadmap, renderCheat } from "./reference.js";
+import { renderCases, renderCase, caseById } from "./cases.js";
+import { renderComms } from "./comms.js";
 import { paragraphs, esc } from "./util.js";
 import {
   loadProgress,
@@ -38,12 +40,16 @@ function renderNav(active) {
     ["", "Home"],
     ["labs", "Browser labs"],
     ["simulator", "Simulator"],
+    ["cases", "Case studies"],
+    ["comms", "Communication drills"],
     ["roadmap", "30 / 60 / 90"],
     ["cheatsheet", "Cheat sheet"],
     ["glossary", "Glossary"],
   ];
   const top = links.map(([path, label]) => {
-    const current = active === (path || "home") ? " aria-current=\"page\"" : "";
+    const key = path || "home";
+    const on = active === key || (path && (active === path || active.startsWith(`${path}/`)));
+    const current = on ? " aria-current=\"page\"" : "";
     return `<a href="#/${path}"${current}>${label}</a>`;
   }).join("");
   const grouped = groups.map((group) => {
@@ -57,7 +63,7 @@ function renderNav(active) {
   }).join("");
   nav.innerHTML = `${top}<div class="nav-group">Modules</div>${grouped}<div class="nav-group">On this browser</div><button type="button" id="reset">Reset progress</button>`;
   nav.querySelector("#reset").addEventListener("click", () => {
-    if (confirm("Clear quiz scores, lab flags, simulator scores, and roadmap checks on this browser?")) {
+    if (confirm("Clear quiz scores, lab flags, simulator scores, roadmap checks, and drill answers on this browser?")) {
       resetProgress();
       location.reload();
     }
@@ -126,6 +132,11 @@ function renderHome() {
         <article class="panel"><h3>Listen, then read</h3><p>Each module has a video slot. Drop a URL in <code>data/videos.json</code> and it embeds above the explainer. Until then, the explainer is the briefing.</p></article>
         <article class="panel"><h3>Watch the mechanism</h3><p>Diagrams show the loop, the retrieval path, the trifecta, and the handoff. Then the browser lab lets you change a knob and see the score move.</p></article>
         <article class="panel"><h3>Prove it locally</h3><p>The <code>labs/</code> directory in the repository is Python you can run with no API key. Tests cover the agent, MCP server, RAG, evals, and a deployment pack.</p></article>
+      </div>
+      <h2>Practice on a case</h2>
+      <div class="grid-2">
+        <a class="card" href="#/cases"><span class="tag">Three engagements</span><h3>Case studies</h3><p>Fictional regulated workflows: attestation, controlled-document retrieval, and a legacy system behind a gateway. Context, architecture, evals, a security review, and a readout.</p></a>
+        <a class="card" href="#/comms"><span class="tag">Say it out loud</span><h3>Communication drills</h3><p>Must-ask discovery questions, scope pushback, limits, a broken demo, a five-minute readout, and ten role-plays. Your lines stay in this browser.</p></a>
       </div>
       <h2>Curriculum</h2>
       ${groups.map((group) => `
@@ -264,6 +275,9 @@ function render() {
   else if (parts[0] === "roadmap") renderRoadmap(content, state);
   else if (parts[0] === "cheatsheet") renderCheat(content);
   else if (parts[0] === "glossary") renderGlossary(content);
+  else if (parts[0] === "cases") renderCases(content);
+  else if (parts[0] === "case" && caseById(parts[1])) renderCase(content, caseById(parts[1]), state);
+  else if (parts[0] === "comms") renderComms(content, state);
   else renderNotFound();
   content.focus();
 }

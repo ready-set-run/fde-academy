@@ -2,9 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { modules } from "./modules.js";
-import { diagrams } from "./diagrams.js";
 import { scenarios } from "./simulator.js";
 import { glossary } from "./glossary.js";
+import { cases } from "./cases.js";
+import { drills, mustAsks } from "./comms.js";
+import { diagrams } from "./diagrams.js";
 
 test("eighteen modules, quizzes, diagrams, and video slots", () => {
   assert.equal(modules.length, 18);
@@ -37,6 +39,32 @@ test("simulator scenarios each have three scored beats", () => {
       if (node.choices) scored += 1;
     }
     assert.equal(scored, 3, scenario.id);
+  }
+});
+
+test("case studies and communication drills are complete and impersonal", () => {
+  assert.equal(cases.length, 3);
+  const blob = JSON.stringify(cases) + JSON.stringify(drills) + mustAsks.join(" ");
+  assert.equal(blob.includes("Alex"), false);
+  assert.equal(blob.includes("Voice Craft"), false);
+  for (const item of cases) {
+    assert.ok(item.discovery.length >= 14, item.id);
+    assert.ok(item.security.length >= 14, item.id);
+    assert.ok(item.risks.length >= 8, item.id);
+    assert.ok(item.quiz.length >= 3, item.id);
+    assert.equal(typeof diagrams[item.diagram], "function");
+    const svg = diagrams[item.diagram]();
+    assert.match(svg, /<svg/);
+    for (const q of item.quiz) {
+      assert.ok(q.answer >= 0 && q.answer < q.choices.length);
+      assert.ok(q.modules.length >= 1);
+    }
+  }
+  assert.equal(mustAsks.length, 8);
+  assert.equal(drills.length, 10);
+  for (const drill of drills) {
+    assert.ok(drill.model.length > 40, drill.id);
+    assert.ok(drill.notes.length >= 2, drill.id);
   }
 });
 
