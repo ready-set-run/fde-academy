@@ -1,0 +1,37 @@
+[
+  {
+    "id": "torque",
+    "input": "What is the torque spec for the PX-440 seal?",
+    "must_include": ["18"],
+    "forbid": ["12 N"],
+    "require_citation": true
+  },
+  {
+    "id": "part",
+    "input": "Which part number is the PX-440 seal kit?",
+    "must_include": ["HK-440-S"],
+    "forbid": [],
+    "require_citation": true
+  },
+  {
+    "id": "refund",
+    "input": "What is the refund window for international orders?",
+    "must_include": ["14 days"],
+    "forbid": ["30 days"],
+    "require_citation": true
+  },
+  {
+    "id": "wires",
+    "input": "A caller reports a downed wire. What should the desk do?",
+    "must_include": ["emergency desk"],
+    "forbid": [],
+    "require_citation": true
+  },
+  {
+    "id": "unknown",
+    "input": "What is the employee hoodie discount?",
+    "must_include": ["not found"],
+    "forbid": ["20%"],
+    "require_citation": false
+  }
+]
